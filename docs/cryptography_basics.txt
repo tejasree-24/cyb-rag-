@@ -1,0 +1,31 @@
+CRYPTOGRAPHY BASICS - STUDY NOTES
+
+WHAT IS CRYPTOGRAPHY
+Cryptography is the science of protecting information by transforming it into a form that unauthorized people cannot read. It is used to provide confidentiality (keeping data secret), integrity (proving data has not changed), and authentication (proving who someone is). Plaintext is the original readable message. Ciphertext is the scrambled, unreadable version. Encryption converts plaintext into ciphertext, and decryption converts it back.
+
+SYMMETRIC ENCRYPTION
+In symmetric encryption, the same secret key is used to both encrypt and decrypt the data. It is fast and good for encrypting large amounts of data. The main challenge is securely sharing the key between the two parties. A common symmetric algorithm is AES (Advanced Encryption Standard), which is widely used and considered very secure. An older, now insecure example is DES (Data Encryption Standard).
+
+ASYMMETRIC ENCRYPTION
+In asymmetric encryption, also called public-key cryptography, each person has a pair of keys: a public key that can be shared with anyone, and a private key that is kept secret. Data encrypted with the public key can only be decrypted with the matching private key. This solves the key-sharing problem of symmetric encryption. A common asymmetric algorithm is RSA. Asymmetric encryption is slower than symmetric, so in practice the two are often combined: asymmetric encryption is used to securely exchange a symmetric key, which then encrypts the actual data.
+
+HASHING
+A hash function takes an input of any size and produces a fixed-length output called a hash or digest. Hashing is one-way, meaning you cannot reverse the hash to get the original input. The same input always produces the same hash, and even a tiny change in the input produces a completely different hash. Hashing is used to check integrity and to store passwords. Common hash functions include SHA-256. MD5 and SHA-1 are older and now considered insecure.
+
+SALTING PASSWORDS
+A salt is a random value added to a password before it is hashed. Salting ensures that two users with the same password get different hashes, and it protects against precomputed attacks such as rainbow tables. Passwords should always be hashed with a salt using a slow, dedicated algorithm such as bcrypt or Argon2.
+
+DIGITAL SIGNATURES
+A digital signature proves who created a message and that it has not been altered. The sender creates a hash of the message and encrypts that hash with their private key. The receiver decrypts it with the sender's public key and compares it to their own hash of the message. If they match, the message is authentic and unchanged. Digital signatures provide integrity, authentication, and non-repudiation (the sender cannot deny sending it).
+
+KEY CONCEPTS SUMMARY
+- Confidentiality: achieved through encryption.
+- Integrity: achieved through hashing and digital signatures.
+- Authentication: achieved through digital signatures and certificates.
+- Non-repudiation: achieved through digital signatures.
+
+ENCRYPTION IN PRACTICE
+TLS (Transport Layer Security) is the protocol that secures web traffic, shown as HTTPS. It uses asymmetric encryption to set up a secure connection and exchange keys, then switches to faster symmetric encryption for the actual data. Digital certificates, issued by trusted Certificate Authorities, confirm that a public key really belongs to the website you are visiting.
+
+KERCKHOFFS'S PRINCIPLE
+A core idea in cryptography is that a system should remain secure even if everything about it is known except the secret key. In other words, the security should depend on keeping the key secret, not on keeping the algorithm secret.

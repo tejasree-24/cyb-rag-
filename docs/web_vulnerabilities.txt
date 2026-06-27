@@ -1,0 +1,37 @@
+WEB VULNERABILITIES - STUDY NOTES (BASED ON OWASP TOP 10)
+
+WHAT IS OWASP
+OWASP (Open Worldwide Application Security Project) is a nonprofit foundation that publishes free security resources. Its most famous project is the OWASP Top 10, a regularly updated list of the most critical security risks to web applications. It is used worldwide as a baseline standard for secure web development.
+
+BROKEN ACCESS CONTROL
+Access control decides what an authenticated user is allowed to do. Broken access control happens when these checks are missing or can be bypassed, letting users act outside their intended permissions. Examples include changing a URL or ID to view another user's data, or a normal user gaining admin functions. This is consistently ranked the number one web application risk. The defense is to deny access by default and enforce permissions on the server side, never relying only on hiding buttons in the interface.
+
+CRYPTOGRAPHIC FAILURES
+This category covers weak or missing protection of sensitive data such as passwords, credit cards, and personal information. Failures include sending data without encryption, using outdated algorithms, or storing passwords in plain text. The defense is to encrypt sensitive data both in transit (using TLS/HTTPS) and at rest, and to hash passwords with a strong, salted algorithm.
+
+INJECTION
+Injection happens when untrusted input is sent to an interpreter as part of a command or query. SQL injection is the best-known example: an attacker enters input like ' OR 1=1 into a form so that it is treated as code instead of data, which can return or modify the entire database. The defense is to use parameterized queries (prepared statements) and to validate and sanitize all user input.
+
+INSECURE DESIGN
+This is a broad category about flaws that come from missing or weak security planning during the design phase, before any code is written. It cannot be fixed by perfect coding alone because the weakness is in the design itself. The defense is to use threat modeling and secure design patterns from the start of a project.
+
+SECURITY MISCONFIGURATION
+This occurs when systems are not securely configured: default passwords left unchanged, unnecessary features enabled, detailed error messages exposed to users, or missing security headers. The defense is to harden configurations, remove unused components, and apply a repeatable, secure setup process.
+
+VULNERABLE AND OUTDATED COMPONENTS
+Modern applications rely on many third-party libraries and frameworks. If any of these have known vulnerabilities and are not updated, the whole application is at risk. The defense is to keep an inventory of all components and dependencies, remove unused ones, and patch them regularly.
+
+IDENTIFICATION AND AUTHENTICATION FAILURES
+This covers weaknesses in how users log in and how sessions are managed, such as allowing weak passwords, permitting unlimited login attempts, or exposing session tokens. The defense includes multi-factor authentication, strong password policies, and secure session handling.
+
+SOFTWARE AND DATA INTEGRITY FAILURES
+This category is about code and data that is trusted without verifying it has not been tampered with, including insecure software updates and supply chain attacks. The SolarWinds attack, where attackers compromised a software update process, is a famous example. The defense is to verify digital signatures on updates and components.
+
+SOFTWARE SUPPLY CHAIN FAILURES
+A newer area of focus, this covers risks introduced through the chain of tools, libraries, and dependencies used to build and ship software. The defense includes tracking all dependencies, maintaining a software bill of materials (SBOM), and monitoring sources such as the CVE list and the National Vulnerability Database.
+
+LOGGING AND MONITORING FAILURES
+Without good logging and monitoring, attacks can go undetected for a long time. The defense is to log security-relevant events, monitor them actively, and set up alerts so that breaches are caught quickly.
+
+CROSS-SITE SCRIPTING (XSS)
+XSS lets an attacker inject malicious scripts into web pages that other users view, which can steal session cookies or perform actions as the victim. The defense is to escape and sanitize output and to use a Content Security Policy.

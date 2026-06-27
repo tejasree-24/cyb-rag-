@@ -1,0 +1,37 @@
+IOT SECURITY - STUDY NOTES (BASED ON OWASP IOT TOP 10)
+
+WHAT IS IOT SECURITY
+The Internet of Things (IoT) refers to everyday physical devices that are connected to the internet, such as smart home gadgets, wearables, sensors, and industrial controllers. IoT security is the practice of protecting these devices and the networks and data they use. IoT devices are attractive targets because they are often produced cheaply, shipped with weak default settings, and rarely updated, which creates a very large attack surface.
+
+WEAK, GUESSABLE, OR HARDCODED PASSWORDS
+Many IoT devices ship with default passwords like "admin/admin" or with passwords built directly into the firmware that cannot be changed. Attackers can easily guess or look up these credentials to take control of the device. The defense is to force users to set strong, unique passwords and to avoid hardcoded credentials.
+
+INSECURE NETWORK SERVICES
+IoT devices often run network services (open ports) that are unnecessary or insecure. These services can be exploited to gain access to the device. The defense is to disable unused services and to secure the ones that remain.
+
+INSECURE ECOSYSTEM INTERFACES
+IoT devices connect to web, API, mobile, and cloud interfaces. If these interfaces lack proper authentication, encryption, or input validation, attackers can use them to steal data or control the device. A real example involved an API with no authorization that allowed generating any user's ID and then retrieving their live location, password, and email. The defense is to secure every interface with strong authentication and encryption.
+
+LACK OF SECURE UPDATE MECHANISM
+If a device cannot receive secure updates, vulnerabilities discovered after release can never be fixed. Updates must be delivered safely. The defense is to encrypt updates, sign them using public-key cryptography so the device can verify them, and reject any update that is not properly signed.
+
+USE OF INSECURE OR OUTDATED COMPONENTS
+IoT firmware is often built using third-party software libraries. If these contain known vulnerabilities, the device inherits them. The defense is to keep components up to date and avoid outdated or unsupported software.
+
+INSUFFICIENT PRIVACY PROTECTION
+IoT devices frequently collect personal data, sometimes about people who cannot consent, such as minors. If this data is stored or transmitted insecurely, privacy is at risk. The defense is to collect only the data that is needed and to protect it carefully.
+
+INSECURE DATA TRANSFER AND STORAGE
+Data that is not encrypted while being sent or while stored on the device can be intercepted or read by attackers. The defense is to use strong encryption (for example AES) both in transit and at rest.
+
+LACK OF DEVICE MANAGEMENT
+Many IoT deployments have no proper way to monitor, update, or decommission devices over their long lifespan. The defense is to plan for the full lifecycle of each device, including patches and secure retirement.
+
+INSECURE DEFAULT SETTINGS
+Devices that ship with weak default configurations put the burden of security on the user, who often never changes them. The defense is to ship devices secure by default.
+
+LACK OF PHYSICAL HARDENING
+If an attacker can physically access a device, exposed ports or debug interfaces may let them extract firmware or data. The defense is to minimize external physical ports and protect debug access.
+
+KEY TAKEAWAY FOR IOT
+IoT security combines normal computer security with extra challenges: limited device processing power, long deployment lifetimes, weak default settings, and physical exposure. Strong passwords, encryption, secure updates, and good device management are the core defenses.

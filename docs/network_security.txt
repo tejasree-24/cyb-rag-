@@ -1,0 +1,34 @@
+NETWORK SECURITY - STUDY NOTES
+
+WHAT IS NETWORK SECURITY
+Network security is the practice of protecting a computer network and its data from unauthorized access, misuse, modification, or denial of service. It covers both the hardware and software technologies used to defend the network, as well as the policies and procedures that govern how the network is used.
+
+THE CIA TRIAD
+The CIA triad is the foundation of network and information security. It has three goals:
+- Confidentiality: ensuring that data is only readable by authorized people. Encryption is the main tool used to achieve confidentiality.
+- Integrity: ensuring that data is not altered or tampered with. Hashing and digital signatures are used to verify integrity.
+- Availability: ensuring that systems and data are accessible to authorized users when needed. Protection against denial-of-service attacks supports availability.
+
+COMMON NETWORK ATTACKS
+- Denial of Service (DoS): an attacker floods a system with traffic so that legitimate users cannot access it. A Distributed Denial of Service (DDoS) attack uses many compromised machines at once.
+- Man-in-the-Middle (MITM): an attacker secretly intercepts and possibly alters communication between two parties who believe they are talking directly to each other.
+- Packet sniffing: an attacker captures network traffic to read unencrypted data such as passwords.
+- Spoofing: an attacker forges the source address of packets (IP spoofing) or pretends to be a trusted device (ARP spoofing, MAC spoofing).
+- Port scanning: an attacker probes a system to find open ports and running services that might be vulnerable.
+
+FIREWALLS
+A firewall is a security device or software that monitors and controls incoming and outgoing network traffic based on a set of rules. A packet-filtering firewall inspects individual packets and allows or blocks them by IP address, port, and protocol. A stateful firewall tracks the state of active connections and makes decisions based on the context of the traffic. A next-generation firewall (NGFW) adds deeper inspection such as application awareness and intrusion prevention.
+
+INTRUSION DETECTION AND PREVENTION
+An Intrusion Detection System (IDS) monitors network traffic and raises an alert when it detects suspicious activity. An Intrusion Prevention System (IPS) goes further and can automatically block the malicious traffic. Detection can be signature-based (matching known attack patterns) or anomaly-based (flagging behavior that differs from a normal baseline).
+
+VPN AND ENCRYPTION IN TRANSIT
+A Virtual Private Network (VPN) creates an encrypted tunnel between a user and a network over the public internet. This protects data from being read if it is intercepted. Transport Layer Security (TLS) is the protocol that encrypts web traffic, shown as HTTPS in the browser.
+
+NETWORK SEGMENTATION
+Network segmentation divides a network into smaller zones so that a breach in one zone does not automatically give access to the whole network. A demilitarized zone (DMZ) is a separate segment that holds public-facing servers, keeping them isolated from the internal network.
+
+KEY DEFENSE PRINCIPLES
+- Defense in depth: use multiple layers of security so that if one layer fails, others still protect the system.
+- Least privilege: give users and devices only the minimum access they need to do their job.
+- Zero trust: never automatically trust any device or user, even inside the network, and always verify before granting access.
